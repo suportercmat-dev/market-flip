@@ -11,7 +11,7 @@
   padding-bottom:env(safe-area-inset-bottom,0px);
   --bg:#f4f5f7; --card:#ffffff; --text:#1c2430; --muted:#5d6b7c; --line:#d9dee5;
   --buy:#dbe8f5; --sell:#e2efda; --fee:#fce4d6; --profit:#c6e0b4;
-  --good:#1e6b2e; --bad:#b3261e; --focus:#2a6fb0;
+  --good:#1e6b2e; --bad:#b3261e; --focus:#2a6fb0; --btn:#2a6fb0;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -27,9 +27,10 @@
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px 14px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px 14px 40px}
 main{width:100%;max-width:440px}
 h1{font-size:1.25rem;text-align:center;margin:0 0 14px;font-weight:650;letter-spacing:.01em}
+h2{font-size:1.05rem;margin:22px 0 0;font-weight:650}
 .table{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
@@ -37,22 +38,45 @@ h1{font-size:1.25rem;text-align:center;margin:0 0 14px;font-weight:650;letter-sp
 .val{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
 .val span.cur{color:var(--muted);font-size:.9rem}
 input{width:9.5em;text-align:right;font:inherit;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.row.item label{flex:0 0 auto}
+.row.item input{flex:1;width:auto;min-width:0;text-align:left}
 input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 .out{font-size:1.05rem;min-width:9.5em;text-align:right;padding-right:10px}
 .buy{background:var(--buy)} .sell{background:var(--sell)} .fee{background:var(--fee)} .profit{background:var(--profit)}
-.min .out{font-weight:700}
-.profit .out{font-weight:700}
+.min .out,.profit .out{font-weight:700}
 .pos{color:var(--good)} .neg{color:var(--bad)}
-.note{margin:12px 4px 0;font-size:.85rem;color:var(--muted);text-align:center;min-height:1.2em}
-.reset{display:block;margin:14px auto 0;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:7px 16px;font:inherit;font-size:.9rem;cursor:pointer}
-.reset:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.save{display:block;width:100%;margin-top:12px;background:var(--btn);color:#fff;border:0;border-radius:8px;padding:12px;font:inherit;font-weight:650;cursor:pointer}
+.save:focus-visible,.btn:focus-visible,.reset:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.note{margin:10px 4px 0;font-size:.85rem;color:var(--muted);text-align:center;min-height:1.2em}
+.reset{display:block;margin:8px auto 0;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:7px 16px;font:inherit;font-size:.9rem;cursor:pointer}
 .hint{margin:10px 4px 0;font-size:.8rem;color:var(--muted);text-align:center}
+.bal{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.bal .lbl{font-size:.85rem;color:var(--muted);font-weight:600}
+.bal .big{font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
+.bal .sub{display:flex;justify-content:space-around;gap:8px;font-size:.8rem;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.item.sold{background:var(--sell)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.nm{font-weight:650;overflow-wrap:anywhere}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--buy);white-space:nowrap}
+.sold .tag{background:var(--profit)}
+.dt{font-size:.75rem;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.nums small{display:block;color:var(--muted);font-size:.72rem}
+.acts{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit;font-size:.9rem;cursor:pointer}
+.btn.ok{background:var(--btn);color:#fff;border-color:var(--btn)}
+.btn.del{flex:0 0 auto;padding:8px 12px}
 </style>
 </head>
 <body>
 <main>
   <h1>Market Flip</h1>
   <div class="table">
+    <div class="row item">
+      <label for="nome">Item</label>
+      <input id="nome" type="text" maxlength="40" autocomplete="off" placeholder="Nome (opcional)">
+    </div>
     <div class="row buy">
       <label for="compra">Valor compra</label>
       <div class="val"><span class="cur">R$</span><input id="compra" inputmode="decimal" autocomplete="off" placeholder="0"></div>
@@ -82,14 +106,30 @@ input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
       <div class="val"><span class="cur">R$</span><span class="out" id="lucro">–</span></div>
     </div>
   </div>
+  <button class="save" id="save" type="button">Salvar na lista</button>
   <p class="note" id="note"></p>
-  <button class="reset" id="reset" type="button">Limpar</button>
+  <button class="reset" id="reset" type="button">Limpar campos</button>
   <p class="hint">Dá pra digitar 12m (12 milhões) ou 500k (500 mil).</p>
+
+  <div class="bal">
+    <div class="lbl">Balanço do market</div>
+    <div class="big" id="saldo">R$ 0</div>
+    <div class="sub">
+      <span>Lucro realizado: <b id="real">0</b></span>
+      <span>Em aberto: <b id="aberto">0</b></span>
+    </div>
+  </div>
+
+  <h2>Histórico</h2>
+  <p class="hint neg" id="warn" hidden>Não consegui salvar neste navegador. A lista some ao fechar a página.</p>
+  <div id="lista"></div>
 </main>
 <script>
 (function(){
   var $ = function(id){return document.getElementById(id)};
   var fmt = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
+  var KEY = 'marketflip:v1';
+  var items = [], storageOk = true, pending = null;
 
   function parse(s){
     s = String(s||'').trim().toLowerCase().replace(/\s/g,'');
@@ -97,33 +137,41 @@ input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
     var mult = 1;
     if(/m$/.test(s)){mult=1e6;s=s.slice(0,-1)}
     else if(/k$/.test(s)){mult=1e3;s=s.slice(0,-1)}
-    if(mult>1){ s = s.replace(/\./g,'').replace(',','.'); }
-    else { s = s.replace(/\./g,'').replace(',','.'); }
+    s = s.replace(/\./g,'').replace(',','.');
     var n = parseFloat(s);
     if(isNaN(n) || n<0) return null;
     return Math.round(n*mult);
   }
   function show(id,n){ $(id).textContent = (n===null) ? '–' : fmt.format(n); }
+  function liq(v){ return Math.round(v*0.78); }
+  function lucroDe(it){ return liq(it.venda) - it.compra; }
+
+  function load(){
+    try{
+      var r = localStorage.getItem(KEY);
+      if(r){
+        var a = JSON.parse(r);
+        if(Array.isArray(a)) items = a.filter(function(x){return x && typeof x.compra==='number' && typeof x.venda==='number'});
+      }
+    }catch(e){ storageOk = false; }
+  }
+  function persist(){
+    try{ localStorage.setItem(KEY, JSON.stringify(items)); }catch(e){ storageOk = false; }
+    $('warn').hidden = storageOk;
+  }
 
   function calc(){
     var compra = parse($('compra').value);
     var venda = parse($('venda').value);
     var minimo = null, post = null, merc = null, tot = null, lucro = null;
     var note = '';
-
-    if(compra!==null){
-      minimo = Math.floor((compra*100 + 77)/78); // arredonda pra cima: compra / 0,78
-    }
+    if(compra!==null) minimo = Math.floor((compra*100 + 77)/78);
     if(venda!==null){
       post = venda*0.02; merc = venda*0.2; tot = post+merc;
-      if(compra!==null) lucro = venda - tot - compra;
+      if(compra!==null) lucro = liq(venda) - compra;
     }
-
     show('minimo',minimo); show('postagem',post); show('mercado',merc); show('total',tot); show('lucro',lucro);
-
-    var l = $('lucro');
-    l.className = 'out' + (lucro===null ? '' : (lucro>=0 ? ' pos' : ' neg'));
-
+    $('lucro').className = 'out' + (lucro===null ? '' : (lucro>=0 ? ' pos' : ' neg'));
     if(lucro!==null){
       note = lucro>0 ? 'Vale flipar.' : (lucro===0 ? 'Empate: sem lucro nem prejuízo.' : 'Prejuízo. Venda acima do mínimo para lucrar.');
     } else if(compra!==null && venda===null){
@@ -132,20 +180,89 @@ input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
     $('note').textContent = note;
   }
 
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!==undefined) e.textContent=x; return e; }
+  function cell(l,v,cls){ var d=el('div'); d.appendChild(el('small',null,l)); d.appendChild(el('b',cls||'',v)); return d; }
+
+  function renderAll(){
+    var real = 0, open = 0;
+    items.forEach(function(it){ if(it.sold) real += lucroDe(it); else open += it.compra; });
+    var bal = real - open;
+    var b = $('saldo');
+    b.textContent = 'R$ ' + fmt.format(bal);
+    b.className = 'big ' + (bal>0 ? 'pos' : (bal<0 ? 'neg' : ''));
+    $('real').textContent = fmt.format(real);
+    $('aberto').textContent = fmt.format(open);
+
+    var box = $('lista');
+    box.textContent = '';
+    if(!items.length){ box.appendChild(el('p','hint','Nenhum item salvo ainda.')); return; }
+
+    items.forEach(function(it){
+      var lu = lucroDe(it);
+      var card = el('div','item' + (it.sold ? ' sold' : ''));
+      var top = el('div','top');
+      top.appendChild(el('span','nm',it.nome));
+      top.appendChild(el('span','tag',it.sold ? 'Vendido' : 'À venda'));
+      card.appendChild(top);
+      card.appendChild(el('div','dt',new Date(it.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})));
+      var nums = el('div','nums');
+      nums.appendChild(cell('Compra',fmt.format(it.compra)));
+      nums.appendChild(cell('Venda',fmt.format(it.venda)));
+      nums.appendChild(cell('Lucro',fmt.format(lu),lu>=0?'pos':'neg'));
+      card.appendChild(nums);
+      var acts = el('div','acts');
+      var b1 = el('button','btn' + (it.sold ? '' : ' ok'), it.sold ? 'Desfazer venda' : 'Marcar vendido');
+      b1.type = 'button';
+      b1.onclick = function(){ it.sold = !it.sold; persist(); renderAll(); };
+      var b2 = el('button','btn del', pending===it.id ? 'Confirmar exclusão' : 'Excluir');
+      b2.type = 'button';
+      b2.onclick = function(){
+        if(pending===it.id){
+          items = items.filter(function(x){return x.id!==it.id});
+          pending = null; persist(); renderAll();
+        } else {
+          pending = it.id; renderAll();
+          setTimeout(function(){ if(pending===it.id){ pending = null; renderAll(); } },3000);
+        }
+      };
+      acts.appendChild(b1); acts.appendChild(b2);
+      card.appendChild(acts);
+      box.appendChild(card);
+    });
+  }
+
+  function save(){
+    var c = parse($('compra').value), v = parse($('venda').value);
+    if(!c || !v){ $('note').textContent = 'Preencha compra e venda para salvar.'; return; }
+    items.unshift({id:Date.now(), nome:$('nome').value.trim() || 'Item sem nome', compra:c, venda:v, sold:false, at:Date.now()});
+    persist();
+    $('nome').value = ''; $('compra').value = ''; $('venda').value = '';
+    calc(); renderAll();
+    $('note').textContent = 'Salvo na lista.';
+  }
+
   ['compra','venda'].forEach(function(id){
-    var el = $(id);
-    el.addEventListener('input',calc);
-    el.addEventListener('blur',function(){
-      var n = parse(el.value);
-      if(n!==null) el.value = fmt.format(n);
+    var el_ = $(id);
+    el_.addEventListener('input',calc);
+    el_.addEventListener('blur',function(){
+      var n = parse(el_.value);
+      if(n!==null) el_.value = fmt.format(n);
       calc();
     });
-    el.addEventListener('focus',function(){ el.select(); });
+    el_.addEventListener('focus',function(){ el_.select(); });
   });
+  ['nome','compra','venda'].forEach(function(id){
+    $(id).addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); save(); } });
+  });
+  $('save').addEventListener('click',save);
   $('reset').addEventListener('click',function(){
-    $('compra').value=''; $('venda').value=''; calc(); $('compra').focus();
+    $('nome').value=''; $('compra').value=''; $('venda').value=''; calc(); $('compra').focus();
   });
+
+  load();
+  $('warn').hidden = storageOk;
   calc();
+  renderAll();
 })();
 </script>
 </body>
